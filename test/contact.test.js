@@ -1,5 +1,6 @@
 import supertest from "supertest";
 import {
+  createManyTestContact,
   createTestContact,
   createTestUser,
   getTestContact,
@@ -247,5 +248,100 @@ describe("DELETE /api/contacts/:contactId", () => {
       .delete("/api/contacts/" + (testContact.id + 1))
       .set("Authorization", "bearer test-token-adhli");
     expect(result.status).toBe(404);
+  });
+});
+
+describe("SEARCH /api/contacts", () => {
+  let result;
+  beforeEach(async () => {
+    await createTestUser();
+    await createManyTestContact();
+  });
+  afterEach(async () => {
+    if (result) {
+      logger.info(
+        {
+          status: result.status,
+          body: result.body,
+          error: result.error,
+          token: result.request?.header?.authorization,
+        },
+        "TEST RESULT",
+      );
+    }
+    await removeAllTestContacts();
+    await removeTestUser();
+  });
+
+  it("should can search without parameter", async () => {
+    result = await supertest(web)
+      .get("/api/contacts")
+      .set("Authorization", "bearer test-token-adhli");
+
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBe(10);
+    expect(result.body.paging.page).toBe(1);
+    expect(result.body.paging.total_page).toBe(2);
+    expect(result.body.paging.total_item).toBe(16);
+  });
+
+  it("should can search to page 2", async () => {
+    result = await supertest(web)
+      .get("/api/contacts")
+      .query({
+        page: 2,
+      })
+      .set("Authorization", "bearer test-token-adhli");
+
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBe(6);
+    expect(result.body.paging.page).toBe(2);
+    expect(result.body.paging.total_page).toBe(2);
+    expect(result.body.paging.total_item).toBe(16);
+  });
+
+  it("should can search using name", async () => {
+    result = await supertest(web)
+      .get("/api/contacts")
+      .query({
+        name: "test 1",
+      })
+      .set("Authorization", "bearer test-token-adhli");
+
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBe(7);
+    expect(result.body.paging.page).toBe(1);
+    expect(result.body.paging.total_page).toBe(1);
+    expect(result.body.paging.total_item).toBe(7);
+  });
+
+  it("should can search using email", async () => {
+    result = await supertest(web)
+      .get("/api/contacts")
+      .query({
+        email: "test1@gmail.com",
+      })
+      .set("Authorization", "bearer test-token-adhli");
+
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBe(1);
+    expect(result.body.paging.page).toBe(1);
+    expect(result.body.paging.total_page).toBe(1);
+    expect(result.body.paging.total_item).toBe(1);
+  });
+
+  it("should can search using email", async () => {
+    result = await supertest(web)
+      .get("/api/contacts")
+      .query({
+        phone: "0822334455661",
+      })
+      .set("Authorization", "bearer test-token-adhli");
+
+    expect(result.status).toBe(200);
+    expect(result.body.data.length).toBe(7);
+    expect(result.body.paging.page).toBe(1);
+    expect(result.body.paging.total_page).toBe(1);
+    expect(result.body.paging.total_item).toBe(7);
   });
 });

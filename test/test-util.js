@@ -58,6 +58,21 @@ export const getTestContact = async () => {
   });
 };
 
+export const createManyTestContact = async () => {
+  for (let i = 0; i <= 15; i++) {
+    await prismaClient.contact.create({
+      data: {
+        username: `adhli`,
+        first_name: `adhli ${i}`,
+        last_name: `test ${i}`,
+        email: `test${i}@gmail.com`,
+        phone: `082233445566${i}`,
+      },
+    });
+  }
+};
+
+// address
 export const removeAllAddresses = async () => {
   await prismaClient.address.deleteMany({
     where: {
