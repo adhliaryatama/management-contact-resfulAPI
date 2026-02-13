@@ -242,7 +242,7 @@ describe("DELETE /api/contacts/:contactId", () => {
   });
 
   it("should reject delete if contact is not found", async () => {
-    let testContact = await getTestContact();
+    const testContact = await getTestContact();
 
     result = await supertest(web)
       .delete("/api/contacts/" + (testContact.id + 1))

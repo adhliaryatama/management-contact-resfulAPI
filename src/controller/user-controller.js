@@ -1,5 +1,4 @@
 import userService from "../service/user-service.js";
-import jwt from "jsonwebtoken";
 
 const register = async (req, res, next) => {
   try {

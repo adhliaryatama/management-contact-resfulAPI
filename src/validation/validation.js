@@ -8,7 +8,9 @@ const validate = (schema, request) => {
   if (result.error) {
     throw new ResponseError(
       400,
-      result.error.details.map((detail) => detail.message),
+      result.error.details.map((detail) => {
+        detail.message;
+      }),
     );
   } else {
     return result.value;

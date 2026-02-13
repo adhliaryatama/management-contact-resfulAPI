@@ -66,8 +66,7 @@ const search = async (req, res, next) => {
       page: req.query.page,
       size: req.query.size,
     };
-
-    result = await contactService.search(user, request);
+    const result = await contactService.search(user, request);
     res.status(200).json({
       data: result.data,
       paging: result.paging,
