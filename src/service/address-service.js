@@ -1,12 +1,12 @@
-import { prismaClient } from "../application/database.js";
-import { ResponseError } from "../error/response-error.js";
+import { prismaClient } from '../application/database.js';
+import { ResponseError } from '../error/response-error.js';
 import {
   createAddressesValidation,
   getAddressesValidation,
   updateAddressesValidation,
-} from "../validation/address-validation.js";
-import { getContactValidation } from "../validation/contact-validation.js";
-import { validate } from "../validation/validation.js";
+} from '../validation/address-validation.js';
+import { getContactValidation } from '../validation/contact-validation.js';
+import { validate } from '../validation/validation.js';
 
 const checkContactMustExist = async (user, contactId) => {
   contactId = validate(getContactValidation, contactId);
@@ -19,7 +19,7 @@ const checkContactMustExist = async (user, contactId) => {
   });
 
   if (totalContactInDatabase !== 1) {
-    throw new ResponseError(404, "contact is not found");
+    throw new ResponseError(404, 'contact is not found');
   }
   return contactId;
 };
@@ -60,7 +60,7 @@ const get = async (user, contactId, addressId) => {
     },
   });
   if (!address) {
-    throw new ResponseError(404, "address is not found");
+    throw new ResponseError(404, 'address is not found');
   }
 
   return address;
@@ -78,7 +78,7 @@ const update = async (user, contactId, request) => {
   });
 
   if (totalAddressesInDatabase !== 1) {
-    throw new ResponseError(404, "address is not found");
+    throw new ResponseError(404, 'address is not found');
   }
 
   return prismaClient.address.update({
@@ -115,7 +115,7 @@ const remove = async (user, contactId, addressId) => {
   });
 
   if (totalAddressesInDatabase !== 1) {
-    throw new ResponseError(404, "address is not found");
+    throw new ResponseError(404, 'address is not found');
   }
 
   return await prismaClient.address.delete({

@@ -1,4 +1,4 @@
-import addressService from "../service/address-service.js";
+import addressService from '../service/address-service.js';
 
 const create = async (req, res, next) => {
   try {
@@ -55,7 +55,7 @@ const remove = async (req, res, next) => {
 
     await addressService.remove(user, contactId, addressId);
     res.status(200).json({
-      data: "OK",
+      data: 'OK',
     });
   } catch (e) {
     next(e);

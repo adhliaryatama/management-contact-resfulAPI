@@ -1,4 +1,4 @@
-import supertest from "supertest";
+import supertest from 'supertest';
 import {
   createTestAddress,
   createTestContact,
@@ -8,11 +8,11 @@ import {
   removeAllAddresses,
   removeAllTestContacts,
   removeTestUser,
-} from "./test-util.js";
-import { web } from "../src/application/web.js";
-import { logger } from "../src/application/logging.js";
+} from './test-util.js';
+import { web } from '../src/application/web.js';
+import { logger } from '../src/application/logging.js';
 
-describe("POST /api/contacts/:contactId/addresses", () => {
+describe('POST /api/contacts/:contactId/addresses', () => {
   let result;
   beforeEach(async () => {
     await createTestUser();
@@ -28,7 +28,7 @@ describe("POST /api/contacts/:contactId/addresses", () => {
           error: result.error,
           token: result.request?.header?.authorization,
         },
-        "TEST RESULT",
+        'TEST RESULT'
       );
     }
     await removeAllAddresses();
@@ -36,59 +36,59 @@ describe("POST /api/contacts/:contactId/addresses", () => {
     await removeTestUser();
   });
 
-  it("should can create addresses", async () => {
+  it('should can create addresses', async () => {
     const testContact = await getTestContact();
 
     result = await supertest(web)
-      .post("/api/contacts/" + testContact.id + "/addresses")
-      .set("Authorization", "Bearer test-token-adhli")
+      .post('/api/contacts/' + testContact.id + '/addresses')
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({
-        street: "jalan test",
-        city: "kota test",
-        province: "provinsi test",
-        country: "indonesia",
-        postal_code: "123456",
+        street: 'jalan test',
+        city: 'kota test',
+        province: 'provinsi test',
+        country: 'indonesia',
+        postal_code: '123456',
       });
 
     expect(result.status).toBe(200);
     expect(result.body.data.id).toBeDefined();
-    expect(result.body.data.street).toBe("jalan test");
-    expect(result.body.data.city).toBe("kota test");
-    expect(result.body.data.province).toBe("provinsi test");
-    expect(result.body.data.country).toBe("indonesia");
-    expect(result.body.data.postal_code).toBe("123456");
+    expect(result.body.data.street).toBe('jalan test');
+    expect(result.body.data.city).toBe('kota test');
+    expect(result.body.data.province).toBe('provinsi test');
+    expect(result.body.data.country).toBe('indonesia');
+    expect(result.body.data.postal_code).toBe('123456');
   });
 
-  it("should reject if addresses request is invalid", async () => {
+  it('should reject if addresses request is invalid', async () => {
     const testContact = await getTestContact();
 
     result = await supertest(web)
-      .post("/api/contacts/" + testContact.id + "/addresses")
-      .set("Authorization", "Bearer test-token-adhli")
+      .post('/api/contacts/' + testContact.id + '/addresses')
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({});
 
     expect(result.status).toBe(400);
   });
 
-  it("should reject if addresses contact is not found", async () => {
+  it('should reject if addresses contact is not found', async () => {
     const testContact = await getTestContact();
 
     result = await supertest(web)
-      .post("/api/contacts/" + (testContact.id + 1) + "/addresses")
-      .set("Authorization", "Bearer test-token-adhli")
+      .post('/api/contacts/' + (testContact.id + 1) + '/addresses')
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({
-        street: "jalan test",
-        city: "kota test",
-        province: "provinsi test",
-        country: "indonesia",
-        postal_code: "123456",
+        street: 'jalan test',
+        city: 'kota test',
+        province: 'provinsi test',
+        country: 'indonesia',
+        postal_code: '123456',
       });
 
     expect(result.status).toBe(404);
   });
 });
 
-describe("GET /api/contacts/:contactId/addresses/:addressId", () => {
+describe('GET /api/contacts/:contactId/addresses/:addressId', () => {
   let result;
   beforeEach(async () => {
     await createTestUser();
@@ -105,7 +105,7 @@ describe("GET /api/contacts/:contactId/addresses/:addressId", () => {
           error: result.error,
           token: result.request?.header?.authorization,
         },
-        "TEST RESULT",
+        'TEST RESULT'
       );
     }
     await removeAllAddresses();
@@ -113,57 +113,47 @@ describe("GET /api/contacts/:contactId/addresses/:addressId", () => {
     await removeTestUser();
   });
 
-  it("should can get addresss", async () => {
+  it('should can get addresss', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .get("/api/contacts/" + testContact.id + "/addresses/" + testAddress.id)
-      .set("Authorization", "Bearer test-token-adhli");
+      .get('/api/contacts/' + testContact.id + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(200);
     expect(result.body.data.id).toBeDefined();
-    expect(result.body.data.street).toBe("jalan test");
-    expect(result.body.data.city).toBe("kota test");
-    expect(result.body.data.province).toBe("provinsi test");
-    expect(result.body.data.country).toBe("indonesia");
-    expect(result.body.data.postal_code).toBe("123456");
+    expect(result.body.data.street).toBe('jalan test');
+    expect(result.body.data.city).toBe('kota test');
+    expect(result.body.data.province).toBe('provinsi test');
+    expect(result.body.data.country).toBe('indonesia');
+    expect(result.body.data.postal_code).toBe('123456');
   });
 
-  it("should reject if contact is not found", async () => {
+  it('should reject if contact is not found', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .get(
-        "/api/contacts/" +
-          (testContact.id + 1) +
-          "/addresses/" +
-          testAddress.id,
-      )
-      .set("Authorization", "Bearer test-token-adhli");
+      .get('/api/contacts/' + (testContact.id + 1) + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(404);
   });
 
-  it("should reject if address is not found", async () => {
+  it('should reject if address is not found', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .get(
-        "/api/contacts/" +
-          testContact.id +
-          "/addresses/" +
-          (testAddress.id + 1),
-      )
-      .set("Authorization", "Bearer test-token-adhli");
+      .get('/api/contacts/' + testContact.id + '/addresses/' + (testAddress.id + 1))
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(404);
   });
 });
 
-describe("PUT /api/contacts/:contactId/addresses/:addressId", () => {
+describe('PUT /api/contacts/:contactId/addresses/:addressId', () => {
   let result;
   beforeEach(async () => {
     await createTestUser();
@@ -180,7 +170,7 @@ describe("PUT /api/contacts/:contactId/addresses/:addressId", () => {
           error: result.error,
           token: result.request?.header?.authorization,
         },
-        "TEST RESULT",
+        'TEST RESULT'
       );
     }
     await removeAllAddresses();
@@ -188,67 +178,62 @@ describe("PUT /api/contacts/:contactId/addresses/:addressId", () => {
     await removeTestUser();
   });
 
-  it("should can update address", async () => {
+  it('should can update address', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .put("/api/contacts/" + testContact.id + "/addresses/" + testAddress.id)
-      .set("Authorization", "Bearer test-token-adhli")
+      .put('/api/contacts/' + testContact.id + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({
-        street: "jalan test2",
-        city: "kota test2",
-        province: "provinsi test2",
-        country: "indonesia2",
-        postal_code: "1234562",
+        street: 'jalan test2',
+        city: 'kota test2',
+        province: 'provinsi test2',
+        country: 'indonesia2',
+        postal_code: '1234562',
       });
 
     expect(result.status).toBe(200);
     expect(result.body.data.id).toBe(testAddress.id);
-    expect(result.body.data.street).toBe("jalan test2");
-    expect(result.body.data.city).toBe("kota test2");
-    expect(result.body.data.province).toBe("provinsi test2");
-    expect(result.body.data.country).toBe("indonesia2");
-    expect(result.body.data.postal_code).toBe("1234562");
+    expect(result.body.data.street).toBe('jalan test2');
+    expect(result.body.data.city).toBe('kota test2');
+    expect(result.body.data.province).toBe('provinsi test2');
+    expect(result.body.data.country).toBe('indonesia2');
+    expect(result.body.data.postal_code).toBe('1234562');
   });
 
-  it("should reject if request address is invalid", async () => {
+  it('should reject if request address is invalid', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .put("/api/contacts/" + testContact.id + "/addresses/" + testAddress.id)
-      .set("Authorization", "Bearer test-token-adhli")
+      .put('/api/contacts/' + testContact.id + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({});
 
     expect(result.status).toBe(400);
   });
 
-  it("should reject if address is not found", async () => {
+  it('should reject if address is not found', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .put(
-        "/api/contacts/" +
-          testContact.id +
-          "/addresses/" +
-          (testAddress.id + 1),
-      )
-      .set("Authorization", "Bearer test-token-adhli")
+      .put('/api/contacts/' + testContact.id + '/addresses/' + (testAddress.id + 1))
+      .set('Authorization', 'Bearer test-token-adhli')
       .send({
-        street: "jalan test2",
-        city: "kota test2",
-        province: "provinsi test2",
-        country: "indonesia2",
-        postal_code: "1234562",
+        street: 'jalan test2',
+        city: 'kota test2',
+        province: 'provinsi test2',
+        country: 'indonesia2',
+        postal_code: '1234562',
       });
 
     expect(result.status).toBe(404);
   });
 });
 
-describe("DELETE /api/contacts/:contactId/addresses/:addressId", () => {
+describe('DELETE /api/contacts/:contactId/addresses/:addressId', () => {
   let result;
   beforeEach(async () => {
     await createTestUser();
@@ -264,7 +249,7 @@ describe("DELETE /api/contacts/:contactId/addresses/:addressId", () => {
           error: result.error,
           token: result.request?.header?.authorization,
         },
-        "TEST RESULT",
+        'TEST RESULT'
       );
     }
     await removeAllAddresses();
@@ -272,57 +257,45 @@ describe("DELETE /api/contacts/:contactId/addresses/:addressId", () => {
     await removeTestUser();
   });
 
-  it("should can delete address", async () => {
+  it('should can delete address', async () => {
     const testContact = await getTestContact();
     let testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .delete(
-        "/api/contacts/" + testContact.id + "/addresses/" + testAddress.id,
-      )
-      .set("Authorization", "Bearer test-token-adhli");
+      .delete('/api/contacts/' + testContact.id + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(200);
-    expect(result.body.data).toBe("OK");
+    expect(result.body.data).toBe('OK');
 
     testAddress = await getTestAddress();
     expect(testAddress).toBeNull();
   });
 
-  it("should reject if addreess contact is not found", async () => {
+  it('should reject if addreess contact is not found', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .delete(
-        "/api/contacts/" +
-          (testContact.id + 1) +
-          "/addresses/" +
-          testAddress.id,
-      )
-      .set("Authorization", "Bearer test-token-adhli");
+      .delete('/api/contacts/' + (testContact.id + 1) + '/addresses/' + testAddress.id)
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(404);
   });
 
-  it("should reject if addreess is not found", async () => {
+  it('should reject if addreess is not found', async () => {
     const testContact = await getTestContact();
     const testAddress = await getTestAddress();
 
     result = await supertest(web)
-      .delete(
-        "/api/contacts/" +
-          testContact.id +
-          "/addresses/" +
-          (testAddress.id + 1),
-      )
-      .set("Authorization", "Bearer test-token-adhli");
+      .delete('/api/contacts/' + testContact.id + '/addresses/' + (testAddress.id + 1))
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(404);
   });
 });
 
-describe("GET /api/contacts/:contactId/addresses", () => {
+describe('GET /api/contacts/:contactId/addresses', () => {
   let result;
   beforeEach(async () => {
     await createTestUser();
@@ -338,7 +311,7 @@ describe("GET /api/contacts/:contactId/addresses", () => {
           error: result.error,
           token: result.request?.header?.authorization,
         },
-        "TEST RESULT",
+        'TEST RESULT'
       );
     }
     await removeAllAddresses();
@@ -346,23 +319,23 @@ describe("GET /api/contacts/:contactId/addresses", () => {
     await removeTestUser();
   });
 
-  it("should can list address", async () => {
+  it('should can list address', async () => {
     const testContact = await getTestContact();
 
     result = await supertest(web)
-      .get("/api/contacts/" + testContact.id + "/addresses")
-      .set("Authorization", "Bearer test-token-adhli");
+      .get('/api/contacts/' + testContact.id + '/addresses')
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(1);
   });
 
-  it("should reject get address if contact is not found", async () => {
+  it('should reject get address if contact is not found', async () => {
     const testContact = await getTestContact();
 
     result = await supertest(web)
-      .get("/api/contacts/" + (testContact.id + 1) + "/addresses")
-      .set("Authorization", "Bearer test-token-adhli");
+      .get('/api/contacts/' + (testContact.id + 1) + '/addresses')
+      .set('Authorization', 'Bearer test-token-adhli');
 
     expect(result.status).toBe(404);
   });

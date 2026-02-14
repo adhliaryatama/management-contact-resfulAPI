@@ -1,4 +1,4 @@
-import Joi from "joi";
+import Joi from 'joi';
 
 const createAddressesValidation = Joi.object({
   street: Joi.string().max(100).optional(),
@@ -18,8 +18,4 @@ const updateAddressesValidation = Joi.object({
   country: Joi.string().min(1).max(100).required(),
   postal_code: Joi.string().max(10).optional(),
 });
-export {
-  createAddressesValidation,
-  getAddressesValidation,
-  updateAddressesValidation,
-};
+export { createAddressesValidation, getAddressesValidation, updateAddressesValidation };

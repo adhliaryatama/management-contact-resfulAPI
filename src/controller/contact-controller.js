@@ -1,4 +1,4 @@
-import contactService from "../service/contact-service.js";
+import contactService from '../service/contact-service.js';
 
 const create = async (req, res, next) => {
   try {
@@ -49,7 +49,7 @@ const remove = async (req, res, next) => {
 
     await contactService.remove(user, contactId);
     res.status(200).json({
-      data: "OK",
+      data: 'OK',
     });
   } catch (e) {
     next(e);

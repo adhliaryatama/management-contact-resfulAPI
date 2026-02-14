@@ -1,12 +1,12 @@
-import { prismaClient } from "../application/database.js";
-import { ResponseError } from "../error/response-error.js";
+import { prismaClient } from '../application/database.js';
+import { ResponseError } from '../error/response-error.js';
 import {
   createContactValidation,
   getContactValidation,
   searchContactValidation,
   updateContactValidation,
-} from "../validation/contact-validation.js";
-import { validate } from "../validation/validation.js";
+} from '../validation/contact-validation.js';
+import { validate } from '../validation/validation.js';
 
 const create = async (user, request) => {
   const contact = validate(createContactValidation, request);
@@ -41,7 +41,7 @@ const get = async (user, contactId) => {
     },
   });
   if (!contact) {
-    throw new ResponseError(404, "contact is not found");
+    throw new ResponseError(404, 'contact is not found');
   }
   return contact;
 };
@@ -56,7 +56,7 @@ const update = async (user, request) => {
     },
   });
   if (totalContactInDatabase !== 1) {
-    throw new ResponseError(404, "contact is not found");
+    throw new ResponseError(404, 'contact is not found');
   }
   return prismaClient.contact.update({
     where: {
@@ -88,7 +88,7 @@ const remove = async (user, request) => {
     },
   });
   if (totalContactInDatabase !== 1) {
-    throw new ResponseError(404, "contact is not found");
+    throw new ResponseError(404, 'contact is not found');
   }
   return prismaClient.contact.delete({
     where: {

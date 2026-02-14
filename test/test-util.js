@@ -1,10 +1,10 @@
-import { prismaClient } from "../src/application/database.js";
-import bcrypt from "bcrypt";
+import { prismaClient } from '../src/application/database.js';
+import bcrypt from 'bcrypt';
 
 export const removeTestUser = async () => {
   await prismaClient.user.deleteMany({
     where: {
-      username: "adhli",
+      username: 'adhli',
     },
   });
 };
@@ -13,10 +13,10 @@ export const removeTestUser = async () => {
 export const createTestUser = async () => {
   await prismaClient.user.create({
     data: {
-      username: "adhli",
-      password: await bcrypt.hash("rahasia", 10),
-      token: "test-token-adhli",
-      name: "adhli",
+      username: 'adhli',
+      password: await bcrypt.hash('rahasia', 10),
+      token: 'test-token-adhli',
+      name: 'adhli',
     },
   });
 };
@@ -24,7 +24,7 @@ export const createTestUser = async () => {
 export const getTestUser = async () => {
   return prismaClient.user.findUnique({
     where: {
-      username: "adhli",
+      username: 'adhli',
     },
   });
 };
@@ -33,7 +33,7 @@ export const getTestUser = async () => {
 export const removeAllTestContacts = async () => {
   await prismaClient.contact.deleteMany({
     where: {
-      username: "adhli",
+      username: 'adhli',
     },
   });
 };
@@ -41,11 +41,11 @@ export const removeAllTestContacts = async () => {
 export const createTestContact = async () => {
   await prismaClient.contact.create({
     data: {
-      username: "adhli",
-      first_name: "adhli",
-      last_name: "test",
-      email: "test@gmail.com",
-      phone: "082233445566",
+      username: 'adhli',
+      first_name: 'adhli',
+      last_name: 'test',
+      email: 'test@gmail.com',
+      phone: '082233445566',
     },
   });
 };
@@ -53,7 +53,7 @@ export const createTestContact = async () => {
 export const getTestContact = async () => {
   return prismaClient.contact.findFirst({
     where: {
-      username: "adhli",
+      username: 'adhli',
     },
   });
 };
@@ -77,7 +77,7 @@ export const removeAllAddresses = async () => {
   await prismaClient.address.deleteMany({
     where: {
       contact: {
-        username: "adhli",
+        username: 'adhli',
       },
     },
   });
@@ -88,11 +88,11 @@ export const createTestAddress = async () => {
   await prismaClient.address.create({
     data: {
       contact_id: contact.id,
-      street: "jalan test",
-      city: "kota test",
-      province: "provinsi test",
-      country: "indonesia",
-      postal_code: "123456",
+      street: 'jalan test',
+      city: 'kota test',
+      province: 'provinsi test',
+      country: 'indonesia',
+      postal_code: '123456',
     },
   });
 };
@@ -101,7 +101,7 @@ export const getTestAddress = async () => {
   return await prismaClient.address.findFirst({
     where: {
       contact: {
-        username: "adhli",
+        username: 'adhli',
       },
     },
   });

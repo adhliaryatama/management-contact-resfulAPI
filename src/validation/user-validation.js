@@ -1,4 +1,4 @@
-import Joi from "joi";
+import Joi from 'joi';
 
 const registerUserValidation = Joi.object({
   username: Joi.string().min(1).max(100).required(),
@@ -19,9 +19,4 @@ const updateUserValidation = Joi.object({
   name: Joi.string().max(100).optional(),
 });
 
-export {
-  registerUserValidation,
-  loginValidationUser,
-  getUserValidation,
-  updateUserValidation,
-};
+export { registerUserValidation, loginValidationUser, getUserValidation, updateUserValidation };

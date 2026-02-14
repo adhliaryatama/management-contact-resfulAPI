@@ -1,14 +1,14 @@
-import { prismaClient } from "../application/database.js";
-import { ResponseError } from "../error/response-error.js";
+import { prismaClient } from '../application/database.js';
+import { ResponseError } from '../error/response-error.js';
 import {
   registerUserValidation,
   loginValidationUser,
   getUserValidation,
   updateUserValidation,
-} from "../validation/user-validation.js";
-import { validate } from "../validation/validation.js";
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+} from '../validation/user-validation.js';
+import { validate } from '../validation/validation.js';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
 // register
 const register = async (request) => {
@@ -21,7 +21,7 @@ const register = async (request) => {
   });
 
   if (countUser === 1) {
-    throw new ResponseError(400, "Username already exists");
+    throw new ResponseError(400, 'Username already exists');
   }
 
   user.password = await bcrypt.hash(user.password, 10);
@@ -51,19 +51,16 @@ const login = async (request) => {
   });
 
   if (!user) {
-    throw new ResponseError(401, "username or password wrong!");
+    throw new ResponseError(401, 'username or password wrong!');
   }
 
-  const isPasswordValid = await bcrypt.compare(
-    loginRequest.password,
-    user.password,
-  );
+  const isPasswordValid = await bcrypt.compare(loginRequest.password, user.password);
   if (!isPasswordValid) {
-    throw new ResponseError(401, "username or password wrong!");
+    throw new ResponseError(401, 'username or password wrong!');
   }
 
   const token = jwt.sign({ username: user.username }, process.env.SECRET_KEY, {
-    expiresIn: "1h",
+    expiresIn: '1h',
   });
 
   return {
@@ -86,7 +83,7 @@ const get = async (username) => {
   });
 
   if (!user) {
-    throw new ResponseError(404, "user is not found");
+    throw new ResponseError(404, 'user is not found');
   }
   return user;
 };
@@ -102,7 +99,7 @@ const update = async (request) => {
   });
 
   if (totalUserInDatabase !== 1) {
-    throw new ResponseError(404, "user is not found");
+    throw new ResponseError(404, 'user is not found');
   }
 
   const data = {};
@@ -136,7 +133,7 @@ const logout = async (username) => {
   });
 
   if (!user) {
-    throw new ResponseError(404, "user is not found");
+    throw new ResponseError(404, 'user is not found');
   }
 
   return prismaClient.user.update({

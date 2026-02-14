@@ -1,4 +1,4 @@
-import Joi from "joi";
+import Joi from 'joi';
 
 const createContactValidation = Joi.object({
   first_name: Joi.string().min(1).max(100).required(),

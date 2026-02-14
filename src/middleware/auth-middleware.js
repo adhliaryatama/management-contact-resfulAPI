@@ -1,11 +1,11 @@
-import { prismaClient } from "../application/database.js";
+import { prismaClient } from '../application/database.js';
 
 const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization;
-  const token = authHeader && authHeader.split(" ")[1];
+  const token = authHeader && authHeader.split(' ')[1];
 
   if (!token) {
-    return res.status(401).json({ errors: "Access denied: No token provided" });
+    return res.status(401).json({ errors: 'Access denied: No token provided' });
   }
 
   const user = await prismaClient.user.findFirst({
@@ -15,7 +15,7 @@ const authMiddleware = async (req, res, next) => {
   });
 
   if (!user) {
-    return res.status(401).json({ errors: "Unauthorized" });
+    return res.status(401).json({ errors: 'Unauthorized' });
   }
 
   req.user = user;
