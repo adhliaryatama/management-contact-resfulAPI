@@ -45,6 +45,10 @@ export default defineConfig([
       'no-undef': 'error', // catch typo variabel
       eqeqeq: 'error', // pakai === bukan ==
       'no-console': 'off', // biar console.log di API bebas
+
+      // promise
+      'require-await': 'error', // async function wajib pakai await
+      'no-return-await': 'warn', // jangan return await yang tidak perlu
     },
   },
 

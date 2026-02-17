@@ -28,7 +28,7 @@ const create = async (user, contactId, request) => {
 
   const address = validate(createAddressesValidation, request);
   address.contact_id = contactId;
-  return await prismaClient.address.create({
+  return prismaClient.address.create({
     data: address,
     select: {
       id: true,
@@ -118,7 +118,7 @@ const remove = async (user, contactId, addressId) => {
     throw new ResponseError(404, 'address is not found');
   }
 
-  return await prismaClient.address.delete({
+  return prismaClient.address.delete({
     where: {
       id: addressId,
     },
@@ -127,7 +127,7 @@ const remove = async (user, contactId, addressId) => {
 
 const list = async (user, contactId) => {
   contactId = await checkContactMustExist(user, contactId);
-  return await prismaClient.address.findMany({
+  return prismaClient.address.findMany({
     where: {
       contact_id: contactId,
     },

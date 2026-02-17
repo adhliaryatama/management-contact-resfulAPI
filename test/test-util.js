@@ -21,7 +21,7 @@ export const createTestUser = async () => {
   });
 };
 
-export const getTestUser = async () => {
+export const getTestUser = () => {
   return prismaClient.user.findUnique({
     where: {
       username: 'adhli',
@@ -50,7 +50,7 @@ export const createTestContact = async () => {
   });
 };
 
-export const getTestContact = async () => {
+export const getTestContact = () => {
   return prismaClient.contact.findFirst({
     where: {
       username: 'adhli',
@@ -97,8 +97,8 @@ export const createTestAddress = async () => {
   });
 };
 
-export const getTestAddress = async () => {
-  return await prismaClient.address.findFirst({
+export const getTestAddress = () => {
+  return prismaClient.address.findFirst({
     where: {
       contact: {
         username: 'adhli',
