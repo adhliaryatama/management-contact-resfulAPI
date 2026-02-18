@@ -59,8 +59,8 @@ const login = async (request) => {
     throw new ResponseError(401, 'username or password wrong!');
   }
 
-  const token = jwt.sign({ username: user.username }, process.env.SECRET_KEY, {
-    expiresIn: '1h',
+  const token = jwt.sign({ username: user.username }, process.env.JWT_SECRET, {
+    expiresIn: '1d',
   });
 
   return {
@@ -135,17 +135,5 @@ const logout = async (username) => {
   if (!user) {
     throw new ResponseError(404, 'user is not found');
   }
-
-  return prismaClient.user.update({
-    where: {
-      username: username,
-    },
-    data: {
-      token: null,
-    },
-    select: {
-      username: true,
-    },
-  });
 };
 export default { register, login, get, update, logout };

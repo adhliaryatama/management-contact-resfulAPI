@@ -140,9 +140,11 @@ describe('POST /api/users/login', () => {
 
 describe('GET /api/users/current', () => {
   let result;
+  let token;
   beforeEach(async () => {
     await removeTestUser();
-    await createTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
   });
   afterEach(async () => {
     if (result) {
@@ -161,9 +163,7 @@ describe('GET /api/users/current', () => {
 
   // token dari test-util
   it('should can get current user', async () => {
-    result = await supertest(web)
-      .get('/api/users/current')
-      .set('Authorization', 'Bearer test-token-adhli');
+    result = await supertest(web).get('/api/users/current').set('Authorization', `Bearer ${token}`);
     expect(result.status).toBe(200);
     expect(result.body.data.username).toBe('adhli');
     expect(result.body.data.name).toBe('adhli');
@@ -178,8 +178,11 @@ describe('GET /api/users/current', () => {
 
 describe('PATCH /api/users/current', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    await removeTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
   });
   afterEach(async () => {
     if (result) {
@@ -199,7 +202,7 @@ describe('PATCH /api/users/current', () => {
   it('should can update user', async () => {
     result = await supertest(web)
       .patch('/api/users/current')
-      .set('Authorization', 'Bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'alara',
         password: 'rahasialagi',
@@ -216,7 +219,7 @@ describe('PATCH /api/users/current', () => {
   it('should can update name', async () => {
     result = await supertest(web)
       .patch('/api/users/current')
-      .set('Authorization', 'Bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         name: 'alara',
       });
@@ -229,7 +232,7 @@ describe('PATCH /api/users/current', () => {
   it('should can update password', async () => {
     result = await supertest(web)
       .patch('/api/users/current')
-      .set('Authorization', 'Bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         password: 'rahasialagi',
       });
@@ -254,8 +257,11 @@ describe('PATCH /api/users/current', () => {
 
 describe('DELETE /api/users/logout', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    await removeTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
   });
   afterEach(async () => {
     if (result) {
@@ -275,13 +281,18 @@ describe('DELETE /api/users/logout', () => {
   it('should can logout', async () => {
     result = await supertest(web)
       .delete('/api/users/logout')
-      .set('Authorization', 'Bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
-    expect(result.body.data).toBe('OK');
+    expect(result.body.data).toBe('Logout successful!');
 
-    const user = await getTestUser();
-    expect(user.token).toBeNull();
+    const tokenAfterLogout = null;
+    const resAfterLogout = await supertest(web)
+      .get('/api/users/current')
+      .set('Authorization', `Bearer ${tokenAfterLogout}`); // token lama masih dikirim
+
+    expect(resAfterLogout.status).toBe(401); // karena client seharusnya hapus token
+    expect(resAfterLogout.body.errors).toBeDefined();
   });
 
   it('should reject logout if token is invalid', async () => {

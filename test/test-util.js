@@ -1,5 +1,6 @@
 import { prismaClient } from '../src/application/database.js';
 import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
 export const removeTestUser = async () => {
   await prismaClient.user.deleteMany({
@@ -11,14 +12,21 @@ export const removeTestUser = async () => {
 
 // token = username
 export const createTestUser = async () => {
-  await prismaClient.user.create({
+  const user = await prismaClient.user.create({
     data: {
       username: 'adhli',
       password: await bcrypt.hash('rahasia', 10),
-      token: 'test-token-adhli',
       name: 'adhli',
     },
   });
+  // generate JWT untuk test
+  const token = jwt.sign(
+    { username: user.username },
+    process.env.JWT_SECRET,
+    { expiresIn: '1d' } // optional, supaya token valid selama test
+  );
+
+  return { user, token };
 };
 
 export const getTestUser = () => {

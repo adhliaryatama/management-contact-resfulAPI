@@ -12,8 +12,11 @@ import { logger } from '../src/application/logging.js';
 
 describe('POST /api/contacts', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    await removeTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
   });
   afterEach(async () => {
     if (result) {
@@ -34,7 +37,7 @@ describe('POST /api/contacts', () => {
   it('should can create contact', async () => {
     result = await supertest(web)
       .post('/api/contacts')
-      .set('Authorization', 'Bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         first_name: 'test',
         last_name: 'test',
@@ -65,7 +68,7 @@ describe('POST /api/contacts', () => {
   it('should reject contact if request is not valid', async () => {
     result = await supertest(web)
       .post('/api/contacts')
-      .set('Authorization', 'Bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         first_name: '',
         last_name: 'test',
@@ -80,8 +83,10 @@ describe('POST /api/contacts', () => {
 
 describe('GET /api/contacts/:contactId', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
     await createTestContact();
   });
 
@@ -106,7 +111,7 @@ describe('GET /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .get('/api/contacts/' + testContact.id)
-      .set('Authorization', 'Bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.id).toBe(testContact.id);
@@ -120,7 +125,7 @@ describe('GET /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .get('/api/contacts/' + (testContact.id + 1))
-      .set('Authorization', 'Bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(404);
   });
@@ -128,8 +133,10 @@ describe('GET /api/contacts/:contactId', () => {
 
 describe('PUT /api/contacts/:contactId', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
     await createTestContact();
   });
   afterEach(async () => {
@@ -153,7 +160,7 @@ describe('PUT /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .put('/api/contacts/' + testContact.id)
-      .set('Authorization', 'bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         first_name: 'alara',
         last_name: 'nazeera',
@@ -174,7 +181,7 @@ describe('PUT /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .put('/api/contacts/' + testContact.id)
-      .set('Authorization', 'bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         first_name: '',
         last_name: '',
@@ -190,7 +197,7 @@ describe('PUT /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .put('/api/contacts/' + (testContact.id + 1))
-      .set('Authorization', 'bearer test-token-adhli')
+      .set('Authorization', `Bearer ${token}`)
       .send({
         first_name: 'alara',
         last_name: 'nazeera',
@@ -204,8 +211,10 @@ describe('PUT /api/contacts/:contactId', () => {
 
 describe('DELETE /api/contacts/:contactId', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
     await createTestContact();
   });
   afterEach(async () => {
@@ -229,7 +238,7 @@ describe('DELETE /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .delete('/api/contacts/' + testContact.id)
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data).toBe('OK');
@@ -243,15 +252,17 @@ describe('DELETE /api/contacts/:contactId', () => {
 
     result = await supertest(web)
       .delete('/api/contacts/' + (testContact.id + 1))
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
     expect(result.status).toBe(404);
   });
 });
 
 describe('SEARCH /api/contacts', () => {
   let result;
+  let token;
   beforeEach(async () => {
-    await createTestUser();
+    const testUser = await createTestUser();
+    token = testUser.token; // ambil JWT
     await createManyTestContact();
   });
   afterEach(async () => {
@@ -271,9 +282,7 @@ describe('SEARCH /api/contacts', () => {
   });
 
   it('should can search without parameter', async () => {
-    result = await supertest(web)
-      .get('/api/contacts')
-      .set('Authorization', 'bearer test-token-adhli');
+    result = await supertest(web).get('/api/contacts').set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(10);
@@ -288,7 +297,7 @@ describe('SEARCH /api/contacts', () => {
       .query({
         page: 2,
       })
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(6);
@@ -303,7 +312,7 @@ describe('SEARCH /api/contacts', () => {
       .query({
         name: 'test 1',
       })
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(7);
@@ -318,7 +327,7 @@ describe('SEARCH /api/contacts', () => {
       .query({
         email: 'test1@gmail.com',
       })
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(1);
@@ -333,7 +342,7 @@ describe('SEARCH /api/contacts', () => {
       .query({
         phone: '0822334455661',
       })
-      .set('Authorization', 'bearer test-token-adhli');
+      .set('Authorization', `Bearer ${token}`);
 
     expect(result.status).toBe(200);
     expect(result.body.data.length).toBe(7);
